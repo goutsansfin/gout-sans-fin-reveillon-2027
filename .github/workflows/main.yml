@@ -1,0 +1,32 @@
+name: Traitement photo Gout Sans Fin
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer les fichiers
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installer les bibliotheques
+        run: pip install -r requirements.txt
+
+      - name: Generer affiche
+        run: |
+          mkdir -p output
+          python render.py
+
+      - name: Recuperer affiche finale
+        uses: actions/upload-artifact@v4
+        with:
+          name: Affiche-Reveillon-2027-HD
+          path: output/
+          if-no-files-found: error
